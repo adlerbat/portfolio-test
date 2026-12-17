@@ -2,7 +2,7 @@
 // and redraws it as a smooth curve. To turn this off, remove the corners.js line from the pages.
 (() => {
   if (!window.CSS || !CSS.supports('clip-path', 'path("M0 0H1V1Z")')) return;
-  const SEL = '.hero, .wed, .split, .split > img, .gal img, .stills img, .grid > iframe, .grid > * > div:first-child, .card, .svc, .stats > div, ul.creds, .btn, .lb img';
+  const SEL = '.hero, .wed, .split, .split > img, .stills img, .grid > iframe, .grid > * > div:first-child, .card, .svc, .stats > div, ul.creds, .btn, .lb img';
   const seen = new Map();
   const K = 1.528665;
   function path(w, h, radii, i) {
