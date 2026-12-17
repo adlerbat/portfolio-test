@@ -80,3 +80,10 @@
  .flightpage ul.creds li{padding:13px 0!important;font-size:14px;line-height:1.45;text-wrap:balance}
  .flightpage ul.creds li:last-child{border-bottom:0!important}
 }
+
+footer{flex-wrap:wrap;align-items:center;gap:16px}
+footer .social{display:flex;gap:10px;position:static;padding:0;background:none;border:0}
+footer .social a{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:1px solid #c5ab7844;border-radius:50%;color:#c5ab78;background:none;transition:background .2s,color .2s}
+footer .social a:hover{background:#c5ab78;color:#141210}
+footer .social svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:900px){footer{flex-direction:column!important;justify-content:center!important;text-align:center}footer .social{order:-1}}
