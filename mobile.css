@@ -74,3 +74,9 @@
  .flightpage .svc{border-radius:16px}
  .flightpage .flight{border:0}
 }
+
+@media (max-width:900px){
+ .flightpage ul.creds{margin:20px -8px 0;padding:2px 16px!important;border:1px solid #c5ab7844;border-radius:16px}
+ .flightpage ul.creds li{padding:13px 0!important;font-size:14px;line-height:1.45;text-wrap:balance}
+ .flightpage ul.creds li:last-child{border-bottom:0!important}
+}
