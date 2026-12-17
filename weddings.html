@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings | Adler Batiansila</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; color: #f5f5f0; font: 19px/1.65 Alegreya, Georgia, serif; }
+  a { color: inherit; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; padding: 28px 16px; }
+  nav a { text-decoration: none; opacity: .7; transition: opacity .2s; }
+  nav a:hover, nav a[aria-current] { opacity: 1; }
+  header { text-align: center; padding: 64px 20px 44px; }
+  h1 { font-size: clamp(42px, 7vw, 72px); line-height: 1.1; font-weight: 600; }
+  header p { max-width: 560px; margin: 18px auto 0; color: #bdbdb6; font-style: italic; }
+  .film { max-width: 1120px; margin: auto; padding: 0 16px; }
+  .film iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #111; }
+  .caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 14px; font-size: 16px; color: #bdbdb6; }
+  .cta { text-align: center; padding: 110px 20px; }
+  .cta h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 400; margin-bottom: 30px; }
+  .btn { display: inline-block; background: #fff; color: #111; text-decoration: none; padding: 13px 38px; border-radius: 99px; transition: transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  footer { text-align: center; padding: 0 16px 40px; font-size: 15px; color: #8d8d87; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="client-projects.html">Client Projects</a>
+    <a href="weddings.html" aria-current="page">Weddings</a>
+    <a href="travel.html">Travel</a>
+    <a href="gallery.html">Photo Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <header>
+    <h1>Weddings</h1>
+    <p>Cinematic films of the day as it actually felt, so you can live it again years from now.</p>
+  </header>
+  <main class="film">
+    <iframe src="https://www.youtube.com/embed/hZ7hxPQIDsw?si=ereMVVDdsxXiwckM" title="Wedding film by Adler Batiansila" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="caption">
+      <span>Featured wedding film</span>
+      <a href="https://www.youtube.com/watch?v=hZ7hxPQIDsw" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </main>
+  <section class="cta">
+    <h2>Let's film your day.</h2>
+    <a class="btn" href="contact.html">Check my availability</a>
+  </section>
+  <footer>&copy; 2026 Adler Batiansila</footer>
+</body>
+</html>
