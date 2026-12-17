@@ -9,7 +9,21 @@
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => 1 - Math.pow(1 - x, 3);
   let items = [], queued = false;
-  const collect = () => { items = [...document.querySelectorAll(SEL)]; queue(); };
+  // Whatever is already on screen when a subpage opens (or when videos load in) zooms in once.
+  const seen = new WeakSet();
+  const intro = () => {
+    if (document.body.classList.contains('home')) return;
+    let n = 0;
+    items.forEach(e => {
+      if (seen.has(e)) return;
+      seen.add(e);
+      const r = e.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0 || !e.animate) return;
+      e.animate([{ opacity: 0, transform: 'scale(.82)' }, { opacity: 1, transform: 'none' }],
+        { duration: 900, delay: Math.min(n++ * 110, 700), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  };
+  const collect = () => { items = [...document.querySelectorAll(SEL)]; intro(); queue(); };
   function frame() {
     queued = false;
     const vh = innerHeight, left = document.documentElement.scrollHeight - vh - scrollY;
