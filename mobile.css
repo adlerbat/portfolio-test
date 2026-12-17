@@ -109,3 +109,16 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
  .flightpage ul.creds{padding:6px 24px;border:1px solid #c5ab7844;border-radius:20px}
  .flightpage ul.creds li:last-child{border-bottom:0}
 }
+
+/* Photography page */
+.gal{columns:3;column-gap:14px;max-width:1200px;margin:0 auto;padding:0 20px 70px}
+.gal img{display:block;width:100%;height:auto;margin:0 0 14px;border-radius:20px;break-inside:avoid;cursor:zoom-in;background:#1b1815}
+.galh{text-align:center;padding:10px 20px 6px}
+.galbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.galbtns .btn{text-transform:none}
+.photopage nav{position:static}
+.lb{border:0;padding:0;margin:auto;background:transparent;max-width:94vw;max-height:94dvh;overflow:hidden;cursor:zoom-out}
+.lb::backdrop{background:#000d}
+.lb img{display:block;max-width:94vw;max-height:94dvh;border-radius:14px}
+@media (max-width:900px){.gal{columns:2;column-gap:8px;padding:0 12px 50px}.gal img{margin-bottom:8px;border-radius:14px}.galbtns{display:block}}
+@media (min-width:901px){.home .flight.photo .split>img{max-width:400px;justify-self:center}}

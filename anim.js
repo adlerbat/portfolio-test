@@ -2,7 +2,7 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.reveal').forEach(e => e.classList.remove('reveal'));
-  const SEL = '.top, .wtxt, #about > div, #contact > div, .split > div, .split > img, .stats > div, .svc, .card, .stills img, .grid > *, section > h2, section > p, section > .btn, .adds';
+  const SEL = '.top, .wtxt, #about > div, #contact > div, .split > div, .split > img, .stats > div, .svc, .card, .stills img, .gal img, .galh, .grid > *, section > h2, section > p, section > .btn, .adds';
   // On phones the home flight section is a photo card, so animate it like Weddings and Client Work.
   const phone = matchMedia('(max-width: 900px)');
   const isCardImg = e => phone.matches && e.matches('.home .flight .split > img');
