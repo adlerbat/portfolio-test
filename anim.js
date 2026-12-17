@@ -38,7 +38,7 @@
       e.style.scale = ((.8 + .2 * enter) * (.88 + .12 * exit)).toFixed(4);
       e.style.opacity = (enter * (.2 + .8 * exit)).toFixed(3);
     });
-    document.querySelectorAll(phone.matches ? '.wed > img, .tri .cell > img, .home .flight .split > img' : '.wed > img, .tri .cell > img').forEach(img => {
+    document.querySelectorAll(phone.matches ? '.wed > img, .wed > .trio, .home .flight .split > img' : '.wed > img, .wed > .trio').forEach(img => {
       const r = img.parentElement.getBoundingClientRect();
       img.parentElement.style.overflow = 'hidden';
       img.style.scale = (1 + .18 * Math.abs(clamp((vh - r.top) / (vh + r.height)) - .5) * 2).toFixed(4);
