@@ -57,6 +57,10 @@
  .card ul{padding-left:20px;color:#a39d94}
  .card li{margin:6px 0}
  .adds{max-width:760px;margin:auto;color:#a39d94}
+ .stills{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1200px;margin:0 auto;padding:0 20px 90px}
+ .stills img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+ .stills img:first-child{grid-column:1/-1}
+ @media(max-width:640px){.stills{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="weddings">
@@ -66,6 +70,13 @@
 </nav>
 <div class="top"><h1>Wedding Films</h1><p>I film weddings in Southern California with a second shooter, and record your vows and speeches so you can hear them again.</p></div>
 <div class="grid"></div>
+<div class="stills">
+  <img src="wedding-1.jpg" alt="Couple laughing during their ceremony" loading="lazy">
+  <img src="wedding-2.jpg" alt="Bride surrounded by bridesmaid bouquets" loading="lazy">
+  <img src="wedding-3.jpg" alt="Bride and groom kissing under oak trees" loading="lazy">
+  <img src="wedding-4.jpg" alt="Couple dancing outside a barn" loading="lazy">
+  <img src="wedding-5.jpg" alt="Wedding rings, shoe and invitation on a veil" loading="lazy">
+</div>
 <section id="collections"><h2>Collections</h2><div class="cards"><div class="card"><h3>Essential Story</h3><div class="price">$1,500</div><ul><li>Up to 8 hours of wedding day coverage</li><li>Lead videographer + second shooter</li><li>Professional audio for vows and speeches</li><li>4-6 minute highlight film</li><li>Delivered via private download link</li></ul></div><div class="card"><h3>Signature Story</h3><div class="price">$1,750</div><ul><li>Full wedding day coverage (no hard stop)</li><li>Lead videographer + second shooter</li><li>Professional audio for vows and speeches</li><li>6-8 minute story film with narrative editing</li><li>Full ceremony film (edited, multi-angle)</li><li>Full speeches and toasts film</li><li>Delivered via private download link</li></ul></div></div>
 <p class="adds"><b>Optional add-ons:</b> vertical social media highlight (60-90 sec), extended film (10-12 min), raw footage archive, rehearsal dinner coverage.</p>
 <a class="btn" href="index.html#contact">Check your date</a></section>
