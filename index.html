@@ -12,13 +12,6 @@
  a{color:inherit;text-decoration:none}
  nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:26px clamp(18px,3vw,48px);background:linear-gradient(#000a,#0000)}
  .logo img{display:block;width:82px;height:auto}
- .scrolly{height:320vh;position:relative}
- .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
- .vid{position:absolute;left:50%;top:50%;width:min(76vw,135vh);aspect-ratio:16/9;transform:translate(-50%,-50%);background:#000;overflow:hidden}
- .vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
- .say{position:absolute;left:6vw;top:50%;width:38vw;transform:translateY(-50%);opacity:0}
- .say h2{font-size:clamp(38px,5.2vw,82px);letter-spacing:.04em}
- .say p{color:#a39d94;max-width:420px}
  .links{display:flex;gap:10px clamp(18px,2.4vw,38px);flex-wrap:wrap;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
  .links a:hover{color:#c5ab78}
  .hero{position:relative;height:78svh;min-height:460px;background:#000 url(https://i.ytimg.com/vi/hZ7hxPQIDsw/hqdefault.jpg) center/cover;background-image:url(https://i.ytimg.com/vi/hZ7hxPQIDsw/maxresdefault.jpg),url(https://i.ytimg.com/vi/hZ7hxPQIDsw/hqdefault.jpg)}
@@ -38,7 +31,6 @@
  section p{max-width:720px;margin:auto;color:#a39d94}
  .btn{display:inline-block;margin-top:34px;background:#c5ab78;color:#141210;padding:15px 54px;border-radius:6px;font:20px "Bebas Neue",sans-serif;letter-spacing:.16em;transition:.2s}
  .btn:hover{background:#d8bf8c}
- .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
  .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 25%}
  .bg,.bg video,.bg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
  .bg{overflow:hidden;container-type:size}
@@ -50,7 +42,15 @@
  footer div{display:flex;gap:24px}
  .reveal{opacity:0;translate:0 26px;transition:.8s}
  .reveal.in{opacity:1;translate:0}
- @media(prefers-reduced-motion:reduce){.scrolly{height:auto}.pin{position:static;height:auto;padding:70px 20px}.vid,.say{position:static;transform:none!important;opacity:1!important;width:100%}.say{margin-top:30px}.reveal{opacity:1;translate:0;transition:none}html{scroll-behavior:auto}}
+ @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:0;transition:none}html{scroll-behavior:auto}}
+ .wed{position:relative;height:88svh;min-height:520px;max-height:56vw;overflow:hidden;background:#141210}
+ .wed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+ .wed:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0006 25%,#0000 42%)}
+ .wtxt{position:absolute;z-index:1;left:clamp(18px,3vw,66px);bottom:clamp(30px,5vw,80px);width:min(31vw,430px)}
+ .wtxt h2{font-size:clamp(38px,5.6vw,92px);letter-spacing:.08em;margin-bottom:14px}
+ .wtxt p{color:#e2dcd2;text-shadow:0 1px 8px #000a}
+ .wtxt .btn{margin-top:24px;padding:14px 34px}
+ @media(max-width:900px){.wed{height:auto;min-height:0;max-height:none}.wed>img{position:static;display:block;height:auto;aspect-ratio:4/3;object-position:50% 50%}.wed:after{display:none}.wtxt{position:static;width:auto;padding:32px 20px 64px;text-align:center}}
 </style>
 </head>
 <body>
@@ -63,10 +63,10 @@
  <div class="txt"><h1>Photo &amp; Video</h1><p>Weddings, travel and brand work. Based in Southern California.</p>
   <div class="btns"><a class="btn" href="reels.html">Travel &amp; adventure</a><a class="btn" href="client-work.html">Client work</a></div></div>
 </header>
-<div class="scrolly"><div class="pin">
- <div class="vid"><img src="scroll.jpg" alt="Bride and groom on a trail at sunset"></div>
- <div class="say"><h2>Weddings</h2><p>Highlight films, full ceremonies and speeches, shot with a second videographer. Collections start at $1,500.</p><a class="btn" href="weddings.html">View weddings</a></div>
-</div></div>
+<div class="wed">
+ <img src="scroll.jpg" alt="Bride and groom on a trail at sunset">
+ <div class="wtxt reveal"><h2>Weddings</h2><p>Highlight films, full ceremonies and speeches, shot with a second videographer. Collections start at $1,500.</p><a class="btn" href="weddings.html">View weddings</a></div>
+</div>
 <section id="about"><div class="reveal">
  <h2>About</h2>
  <p>Hi, my name is Adler, and I’m a content creator, editor, and Certified Flight Instructor (CFII) based in Southern California. I recently graduated from California Baptist University, and outside of aviation, one of my biggest passions is creating photo and video content.</p><br>
@@ -83,17 +83,6 @@
 const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
 document.querySelectorAll('.reveal').forEach(e=>o.observe(e));
 
-const box=document.querySelector('.vid');
-const sc=document.querySelector('.scrolly'),say=document.querySelector('.say');
-const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
-function tick(){const r=sc.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
- const m=ease(cl((p-.2)/.4)),t=ease(cl((p-.55)/.25)),W=box.parentElement.clientWidth,H=box.parentElement.clientHeight,w=box.offsetWidth;
- const mob=W<700,k=1-(mob?.1:.46)*m,x=mob?0:(W*.72-W/2)*m,y=mob?-H*.19*m:0;
- box.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${k})`;
- say.style.opacity=t;
- if(mob){Object.assign(say.style,{top:'68%',width:'88vw'});}else{say.style.top=say.style.width='';}
-}
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 </script>
 </body>
 </html>
