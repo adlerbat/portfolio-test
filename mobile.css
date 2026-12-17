@@ -157,3 +157,16 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
 }
 
 .tri .trio .cell{position:relative;overflow:hidden;min-height:0}
+
+/* Compact package cards on phones */
+@media (max-width:900px){
+ .photopage #packages{padding:44px 16px!important}
+ .photopage .cards{gap:10px;margin:16px auto 30px}
+ .photopage .card{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;padding:16px 18px;border-radius:16px}
+ .photopage .card h3{font-size:25px}
+ .photopage .price{font-size:21px;margin:0}
+ .photopage .card ul{grid-column:1/-1;margin-top:6px;padding-left:18px;font-size:14.5px;line-height:1.45}
+ .photopage .card li{margin:3px 0}
+ .photopage .pkh{font-size:24px;margin-top:10px}
+ .photopage .adds{font-size:14.5px;line-height:1.55}
+}
