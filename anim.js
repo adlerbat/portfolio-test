@@ -1,59 +1,48 @@
-// Scroll-linked zoom: things grow in as they enter the screen and ease out as they leave.
+// Text reveal: headlines rise in line by line with a slight tilt, supporting text fades up after.
+// Photos and videos don't animate. Plays once per element.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.reveal').forEach(e => e.classList.remove('reveal'));
-  const SEL = '.top, .wtxt, #about > div, #contact > div, .split > div, .split > img, .stats > div, .svc, .card, .stills img, .gal img, .galh, .grid > *, section > h2, section > p, section > .btn, .adds';
-  // On phones the home flight section is a photo card, so animate it like Weddings and Client Work.
-  const phone = matchMedia('(max-width: 900px)');
-  const isCardImg = e => phone.matches && e.matches('.home .flight .split > img');
-  const clamp = x => Math.min(1, Math.max(0, x));
-  const ease = x => 1 - Math.pow(1 - x, 3);
-  let items = [], queued = false;
-  // Whatever is already on screen when a subpage opens (or when videos load in) zooms in once.
-  const seen = new WeakSet();
-  const intro = () => {
-    if (document.body.classList.contains('home')) return;
-    let n = 0;
-    items.forEach(e => {
-      if (seen.has(e)) return;
-      seen.add(e);
-      const r = e.getBoundingClientRect();
-      if (r.top > innerHeight || r.bottom < 0 || !e.animate) return;
-      e.animate([{ opacity: 0, transform: 'scale(.82)' }, { opacity: 1, transform: 'none' }],
-        { duration: 900, delay: Math.min(n++ * 110, 700), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver || !document.body.animate) return;
+  const HEAD = 'h1, h2';
+  const SOFT = '.top p, .wtxt p, .wtxt .btn, section > p, section > .btn, #about p, #contact p, #contact .btn, .split > div p, .split > div .btn, .adds';
+  const ease = 'cubic-bezier(.19,1,.22,1)';
+  function lines(el) {
+    const html = el.innerHTML, words = [];
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t.trim()) { if (t) f.append(t); return; }
+          const o = document.createElement('span'), i = document.createElement('span');
+          o.style.cssText = 'display:inline-block;vertical-align:top;clip-path:inset(-20% -30% -4% -30%)';
+          i.style.cssText = 'display:inline-block;transform-origin:0 100%';
+          i.textContent = t; o.append(i); f.append(o); words.push(i);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && !/^(IMG|SVG|BR)$/i.test(c.tagName)) walk(c);
     });
-  };
-  const collect = () => { items = [...document.querySelectorAll(SEL)]; intro(); queue(); };
-  function frame() {
-    queued = false;
-    const vh = innerHeight, left = document.documentElement.scrollHeight - vh - scrollY;
-    const rects = items.map(e => e.getBoundingClientRect());
-    items.forEach((e, i) => {
-      if (isCardImg(e)) { e.style.opacity = ''; return; }
-      const r = rects[i], h = e.offsetHeight, mid = r.top + r.height / 2, top = mid - h / 2;
-      let enter = clamp((vh - top) / (vh * .38));
-      if (top + scrollY < vh * .85) enter = 1;
-      enter = ease(Math.max(enter, clamp(1 - left / (vh * .38))));
-      const exit = ease(clamp((mid + h / 2) / (vh * .32)));
-      e.style.scale = ((.8 + .2 * enter) * (.88 + .12 * exit)).toFixed(4);
-      e.style.opacity = (enter * (.2 + .8 * exit)).toFixed(3);
-    });
-    document.querySelectorAll(phone.matches ? '.wed > img, .wed > .trio, .home .flight .split > img' : '.wed > img, .wed > .trio').forEach(img => {
-      const r = img.parentElement.getBoundingClientRect();
-      img.parentElement.style.overflow = 'hidden';
-      img.style.scale = (1 + .18 * Math.abs(clamp((vh - r.top) / (vh + r.height)) - .5) * 2).toFixed(4);
-    });
-    const hero = document.querySelector('.hero .bg img');
-    if (hero) {
-      hero.closest('.hero').style.overflow = 'hidden';
-      hero.style.scale = (1 + .2 * clamp(scrollY / vh)).toFixed(4);
-    }
+    walk(el);
+    el.style.opacity = '';
+    if (!words.length) return;
+    let line = -1, last = -1e9;
+    const at = words.map(w => { const t = w.parentNode.offsetTop; if (t > last + 4) { line++; last = t; } return line; });
+    Promise.all(words.map((w, n) => w.animate(
+      [{ transform: 'translateY(115%) rotate(5deg)' }, { transform: 'none' }],
+      { duration: 1100, delay: at[n] * 120, easing: ease, fill: 'backwards' }).finished))
+      .catch(() => {}).then(() => { el.innerHTML = html; });
   }
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  addEventListener('load', queue);
-  new MutationObserver(collect).observe(document.body, { childList: true, subtree: true });
-  new ResizeObserver(queue).observe(document.body);
-  collect();
+  function soft(el) {
+    el.style.opacity = '';
+    el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 900, delay: 280, easing: ease, fill: 'backwards' });
+  }
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    io.unobserve(x.target);
+    (x.target.matches(HEAD) ? lines : soft)(x.target);
+  }), { threshold: .01 });
+  document.querySelectorAll(HEAD + ',' + SOFT).forEach(e => {
+    if (e.closest('dialog') || e.parentElement.closest(HEAD)) return;
+    e.style.opacity = '0'; io.observe(e);
+  });
 })();
