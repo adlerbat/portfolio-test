@@ -57,3 +57,20 @@
  .home .hero{margin-top:12px!important}
  .home #about{margin-top:0;border-top:0;padding-top:14px!important}
 }
+
+/* Flight page on phones */
+@media (max-width:900px){
+ .flightpage .split{padding:0 0 30px!important}
+ .flightpage .split>img{width:calc(100% - 24px)!important;margin:0 12px;border-radius:20px!important}
+ .flightpage .split>div{padding:28px 20px 0}
+ .flightpage .split h1,.flightpage .split h2{font-size:34px!important;line-height:1.1;letter-spacing:.07em!important}
+ .flightpage .eyebrow{font-size:9.5px!important;letter-spacing:.11em!important;line-height:1.5;text-wrap:balance}
+ .flightpage .band{border:0}
+ .flightpage .stats{grid-template-columns:1fr 1fr!important;gap:10px!important;padding:14px 12px 8px!important}
+ .flightpage .stats>div{display:flex;flex-direction:column;justify-content:center;gap:9px;min-height:116px;padding:16px 8px;border:1px solid #c5ab7844;border-radius:16px}
+ .flightpage .stats b{font-size:clamp(28px,9vw,40px)!important;line-height:1!important;letter-spacing:.03em!important;white-space:nowrap}
+ .flightpage .stats div:last-child b{font-size:clamp(23px,7vw,34px)!important}
+ .flightpage .stats span{font-size:9.5px!important;line-height:1.45!important;letter-spacing:.1em!important;text-wrap:balance}
+ .flightpage .svc{border-radius:16px}
+ .flightpage .flight{border:0}
+}
