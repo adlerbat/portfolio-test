@@ -82,6 +82,7 @@
  @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
  @media(max-width:480px){.split h1{font-size:37px;letter-spacing:.07em}.split .btn{padding:14px 22px}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <nav>
@@ -106,5 +107,6 @@
  <a class="btn" href="mailto:adler.batiansila@gmail.com?subject=Flight%20instruction%20inquiry">Email me</a>
  <p style="margin-top:16px;font-size:15px"><a href="mailto:adler.batiansila@gmail.com" style="border-bottom:1px solid #c5ab7866;padding-bottom:2px">adler.batiansila@gmail.com</a></p></section>
 <footer><span>&copy; 2026 Adler Batiansila</span></footer>
+<script>(()=>{const n=document.querySelector('nav'),b=document.createElement('button');b.className='menu-btn';b.type='button';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!n.classList.contains('open'));n.querySelector('.links').addEventListener('click',()=>set(false));n.querySelector('.logo').after(b)})();</script>
 </body>
 </html>

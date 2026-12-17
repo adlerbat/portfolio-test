@@ -52,6 +52,7 @@
  .logo{display:flex;flex-direction:column;align-items:center;gap:7px}
  .logo span{font:10px "Nunito Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#cfc8bd}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body data-page="travel">
 <nav>
@@ -62,5 +63,6 @@
 <div class="grid"></div>
 <footer><span>&copy; 2026 Adler Batiansila</span></footer>
 <script src="sheet.js"></script>
+<script>(()=>{const n=document.querySelector('nav'),b=document.createElement('button');b.className='menu-btn';b.type='button';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!n.classList.contains('open'));n.querySelector('.links').addEventListener('click',()=>set(false));n.querySelector('.logo').after(b)})();</script>
 </body>
 </html>

@@ -66,6 +66,7 @@
  .flight{border-top:1px solid #c5ab7833}
  @media(max-width:800px){.split{grid-template-columns:1fr;padding:56px 20px;text-align:center}}
 </style>
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <nav>
@@ -106,5 +107,6 @@ const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.cl
 document.querySelectorAll('.reveal').forEach(e=>o.observe(e));
 
 </script>
+<script>(()=>{const n=document.querySelector('nav'),b=document.createElement('button');b.className='menu-btn';b.type='button';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.innerHTML='<i></i><i></i>';const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};b.onclick=()=>set(!n.classList.contains('open'));n.querySelector('.links').addEventListener('click',()=>set(false));n.querySelector('.logo').after(b)})();</script>
 </body>
 </html>
