@@ -32,3 +32,20 @@
  .btns{display:block!important}
  footer{justify-content:center!important;text-align:center}
 }
+
+/* Homepage on phones: each topic is a photo card with the text over it */
+@media (max-width:900px){
+ .home nav{padding:26px 28px!important;background:none!important}
+ .home .hero,.home .wed,.home .flight .split{position:relative!important;display:flex!important;flex-direction:column;justify-content:flex-end;height:auto!important;min-height:max(540px,142vw)!important;max-height:none!important;margin:12px!important;padding:0!important;border:0!important;border-radius:20px;overflow:hidden;background:#1b1815!important;isolation:isolate}
+ .home .flight{border:0!important}
+ .home .hero .bg,.home .wed>img,.home .flight .split>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover;border-radius:0!important;z-index:-2;order:0}
+ .home .flight .split>img{height:76%!important;bottom:auto!important;object-position:50% 45%}
+ .home .client>img{object-position:42% 50%!important}
+ .home .hero:after,.home .wed:after,.home .flight .split:after{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0000 36%,#141210a6 58%,#141210f2 82%,#141210)!important}
+ .home .hero .txt,.home .wtxt,.home .client .wtxt,.home .flight .split>div{position:relative!important;inset:auto!important;width:auto!important;padding:200px 22px 28px!important;text-align:center!important}
+ .home .hero h1,.home .wtxt h2,.home .flight .split h2{font-size:34px!important;margin-bottom:10px!important}
+ .home .hero .txt p,.home .wtxt p,.home .split p:not(.eyebrow){font-size:15.5px!important;line-height:1.55!important;color:#d5cec3!important}
+ .home .split .eyebrow{font-size:11px}
+ .home .btn{margin-top:20px!important}
+ .home #about{margin-top:12px}
+}
