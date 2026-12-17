@@ -9,7 +9,7 @@ const SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgGR3Oc_HkIbMrfs
     if ((m = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/))) src = 'https://www.youtube.com/embed/' + m[1] + '?rel=0';
     else if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) src = 'https://player.vimeo.com/video/' + m[1];
     else if ((m = u.match(/tiktok\.com\/.*video\/(\d+)/))) src = 'https://www.tiktok.com/player/v1/' + m[1];
-    else if ((m = u.match(/instagram\.com\/(?:[^\/]+\/)?(reel|p)\/([\w-]+)/))) src = 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed';
+    else if ((m = u.match(/instagram\.com\/(?:[^\/]+\/)?(reels?|p)\/([\w-]+)/))) src = 'https://www.instagram.com/' + (m[1] === 'p' ? 'p' : 'reel') + '/' + m[2] + '/embed';
     else return;
     const tall = /tiktok|instagram|shorts/.test(u);
     const card = document.createElement('div');
