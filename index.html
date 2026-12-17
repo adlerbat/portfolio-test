@@ -38,6 +38,8 @@
  section p{max-width:720px;margin:auto;color:#a39d94}
  .btn{display:inline-block;margin-top:34px;background:#c5ab78;color:#141210;padding:15px 54px;border-radius:6px;font:20px "Bebas Neue",sans-serif;letter-spacing:.16em;transition:.2s}
  .btn:hover{background:#d8bf8c}
+ .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 25%}
  .bg,.bg video,.bg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
  .bg{overflow:hidden;container-type:size}
  .bg iframe{inset:auto;left:50%;top:50%;width:max(100cqw,177.8cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,-50%)}
@@ -57,13 +59,13 @@
  <div class="links"><a href="index.html">Home</a><a href="weddings.html">Weddings</a><a href="reels.html">Reels</a><a href="client-work.html">Client Work</a><a href="index.html#contact">Contact</a></div>
 </nav>
 <header class="hero" id="top">
- <div class="bg"></div>
- <div class="txt"><h1>Get out. Explore.<br>Make memories.</h1><p>Real &middot; Cinematic &middot; Meaningful</p>
+ <div class="bg"><img src="hero.jpg" alt=""></div>
+ <div class="txt"><h1>Adler Batiansila</h1><p>Photo and video, Southern California</p>
   <div class="btns"><a class="btn" href="reels.html">Watch my reels</a><a class="btn" href="client-work.html">Client work</a></div></div>
 </header>
 <div class="scrolly"><div class="pin">
- <div class="vid"></div>
- <div class="say"><h2>Wedding films</h2><p>Cinematic films of the day as it actually felt, so you can live it again years from now.</p><a class="btn" href="weddings.html">View weddings</a></div>
+ <div class="vid"><img src="scroll.jpg" alt="Bride and groom on a trail at sunset"></div>
+ <div class="say"><h2>Weddings</h2><p>Wedding videos in Southern California and beyond.</p><a class="btn" href="weddings.html">View weddings</a></div>
 </div></div>
 <section id="about"><div class="reveal">
  <h2>About</h2>
@@ -72,7 +74,7 @@
  <p>Whether I’m flying, filming, or editing, I’m always looking for new ways to tell stories and create content people can connect with.</p>
 </div></section>
 <section id="contact"><div class="reveal">
- <h2>Let's create something</h2>
+ <h2>Get in touch</h2>
  <p>Please feel free to contact me either via DM's or use the inquiry page if you have any content needs.</p>
  <a class="btn" href="https://adlerbat.com">Get in touch</a>
 </div></section>
@@ -81,14 +83,7 @@
 const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
 document.querySelectorAll('.reveal').forEach(e=>o.observe(e));
 
-function loop(box,file){const v=document.createElement('video');
- Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true});
- v.onerror=()=>{const f=document.createElement('iframe');
-  f.src='https://www.youtube.com/embed/hZ7hxPQIDsw?autoplay=1&mute=1&loop=1&playlist=hZ7hxPQIDsw&controls=0&playsinline=1&rel=0';
-  f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='Video preview';v.replaceWith(f);};
- box.appendChild(v);v.src=file;}
-loop(document.querySelector('.bg'),'hero.mp4');
-const box=document.querySelector('.vid');loop(box,'scroll.mp4');
+const box=document.querySelector('.vid');
 const sc=document.querySelector('.scrolly'),say=document.querySelector('.say');
 const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
 function tick(){const r=sc.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
