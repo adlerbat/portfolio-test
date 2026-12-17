@@ -122,3 +122,6 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
 .lb img{display:block;max-width:94vw;max-height:94dvh;border-radius:14px}
 @media (max-width:900px){.gal{columns:2;column-gap:8px;padding:0 12px 50px}.gal img{margin-bottom:8px;border-radius:14px}.galbtns{display:block}}
 @media (min-width:901px){.home .flight.photo .split>img{max-width:400px;justify-self:center}}
+
+/* Darker logo tagline over the bright hero photo on phones */
+@media (max-width:900px){.home .logo span{color:#3b3126!important;font-weight:600}}
