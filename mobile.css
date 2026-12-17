@@ -87,3 +87,25 @@ footer .social a{display:grid;place-items:center;width:40px;height:40px;margin:0
 footer .social a:hover{background:#c5ab78;color:#141210}
 footer .social svg{width:18px;height:18px;fill:currentColor}
 @media (max-width:900px){footer{flex-direction:column!important;justify-content:center!important;text-align:center}footer .social{order:-1}}
+
+/* Rounded look on desktop, to match the phone version */
+@media (min-width:901px){
+ .home .hero,.home .wed{margin:16px!important;border-radius:28px;overflow:hidden;isolation:isolate}
+ .home nav{inset:16px 16px auto!important;border-radius:28px 28px 0 0}
+ .home .flight{border:0}
+ .home .flight .split{max-width:1240px;margin:16px auto;padding:48px;border:1px solid #c5ab7844;border-radius:28px}
+ .home #about{border-top:0}
+ .split img{border-radius:24px!important}
+ .stills img{border-radius:20px!important}
+ .grid>*>div:first-child{border-radius:20px!important}
+ .grid>iframe{border-radius:20px!important}
+ .card,.svc{border-radius:20px!important}
+ .btn{border-radius:12px!important}
+ .flightpage .band{border:0}
+ .flightpage .stats{gap:16px}
+ .flightpage .stats>div{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:140px;padding:20px 12px;border:1px solid #c5ab7844;border-radius:20px}
+ .flightpage .stats div:last-child b{font-size:42px}
+ .flightpage .flight{border:0}
+ .flightpage ul.creds{padding:6px 24px;border:1px solid #c5ab7844;border-radius:20px}
+ .flightpage ul.creds li:last-child{border-bottom:0}
+}
