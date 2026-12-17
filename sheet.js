@@ -1,5 +1,5 @@
 // Paste your published Google Sheet CSV link between the quotes. You only do this once.
-const SHEET = "";
+const SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgGR3Oc_HkIbMrfsYMycQpJsK50ETPyv6AV6zb-wJm8qA8a713xnlf2Lk9GoNMq2NVsmn34DpaO-ZS/pub?output=csv";
 
 // Sheet columns: A = video link, B = page (weddings, travel or client), C = title (optional), D = cover photo (optional)
 (() => {
