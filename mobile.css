@@ -155,3 +155,5 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
  .home .hero .bg,.home .wed>img,.home .flight .split>img{-webkit-mask-image:linear-gradient(#000 55%,#0000 94%);mask-image:linear-gradient(#000 55%,#0000 94%)}
  .home .hero:after,.home .wed:after,.home .flight .split:after{background:linear-gradient(#0000 36%,#141210a6 58%,#141210f2 80%,#141210 92%)!important}
 }
+
+.tri .trio .cell{position:relative;overflow:hidden;min-height:0}
