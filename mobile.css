@@ -148,3 +148,10 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
 .tri .wtxt h2{font-size:clamp(38px,4.6vw,76px)}
 @media (min-width:901px){.home .flight.photo{display:none}}
 @media (max-width:900px){.home .wed.tri{display:none!important}}
+
+/* Phone photo cards fade fully into the page, no bottom edge or corners */
+@media (max-width:900px){
+ .home .hero,.home .wed,.home .flight .split{background:#141210!important;border-radius:20px 20px 0 0!important;box-shadow:none!important}
+ .home .hero .bg,.home .wed>img,.home .flight .split>img{-webkit-mask-image:linear-gradient(#000 55%,#0000 94%);mask-image:linear-gradient(#000 55%,#0000 94%)}
+ .home .hero:after,.home .wed:after,.home .flight .split:after{background:linear-gradient(#0000 36%,#141210a6 58%,#141210f2 80%,#141210 92%)!important}
+}
