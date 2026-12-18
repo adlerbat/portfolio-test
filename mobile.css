@@ -175,6 +175,8 @@ footer .social svg{width:18px;height:18px;fill:currentColor}
 @media (min-width:901px){.gal.four{columns:4}}
 @media (max-width:900px){.photopage .shootp{font-size:14px!important;max-width:280px}}
 
-.lb{position:relative}
-.lbx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #fff6;background:#000a;color:#fff;font:300 30px/40px sans-serif;text-align:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lb{position:fixed;inset:0}
+.lbx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #fff6;background:#000a;color:#fff;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+.lbx::before,.lbx::after{content:'';position:absolute;width:18px;height:2px;background:#fff;border-radius:1px;transform:rotate(45deg)}
+.lbx::after{transform:rotate(-45deg)}
 .lbx:hover{background:#000d;border-color:#fffc}
