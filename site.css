@@ -1,0 +1,203 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./familjen-grotesk.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./public-sans.woff2") format("woff2");
+}
+/* Shared styles for adlerbat.com */
+:root{--ink:#17222c;--soft:#4d5963;--dusk:#2f4456;--rust:#a8431d;--gut:clamp(20px,4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,104px)}
+h2{font-size:clamp(34px,4.2vw,60px)}
+h3{font-size:clamp(24px,2.2vw,30px)}
+p{max-width:54ch;text-wrap:pretty}
+.more{display:inline-block;padding:10px 0;font-weight:600;color:var(--rust)}
+.more:hover,.links a:hover,footer a:hover{text-decoration-thickness:2px}
+.btn{display:inline-block;padding:14px 22px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:#e4ebf0}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--dusk)}
+:focus-visible{outline:3px solid #e58a4e;outline-offset:3px}
+
+/* Header */
+.bar{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px var(--gut);color:#fff}
+.logo img{width:70px;height:auto}
+.links{display:flex;gap:8px 30px;font-size:16px}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover,.links [aria-current]{text-decoration:underline}
+.menu{display:none}
+
+/* Home */
+.open{position:relative;height:92svh;min-height:560px;max-height:1000px;background:#31302f;color:#fff}
+.open picture{position:absolute;inset:0}
+.open img{object-position:57% 30%}
+.open:after{content:"";position:absolute;inset:0;background:linear-gradient(#0f141a8c,#0f141a00 24%),linear-gradient(12deg,#0f141ae0,#0f141a80 34%,#0f141a00 62%)}
+.open .say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(28px,5vw,64px)}
+.say p{font-size:clamp(18px,1.7vw,24px);line-height:1.4;max-width:34ch;margin:14px 0 24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.acts>a:not(.btn){font-weight:600;padding:12px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px var(--gut);padding:clamp(28px,3.4vw,52px) var(--gut) clamp(76px,9vw,140px)}
+.row p,.col p,.client p{color:var(--soft)}
+.wide{height:min(49vw,82svh)}
+.wide img{object-position:50% 45%}
+.photos{display:grid;grid-template-columns:1.15fr 1fr;gap:var(--gut);padding-right:var(--gut)}
+.photos>img{aspect-ratio:4/5;object-position:50% 60%}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.col h2{margin-bottom:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair img{aspect-ratio:2/3}
+.client{display:grid;grid-template-columns:minmax(230px,1fr) 2.6fr;gap:var(--gut);align-items:end;padding:clamp(76px,9vw,140px) 0 clamp(76px,9vw,140px) var(--gut)}
+.client h2{margin-bottom:14px}
+.client>img{aspect-ratio:16/9}
+.travel{position:relative;height:min(56vw,88svh);background:#08201f;color:#fff}
+.travel img{object-position:50% 30%}
+.travel div{position:absolute;left:var(--gut);bottom:clamp(26px,4vw,56px);max-width:min(36vw,420px)}
+.travel p{margin:14px 0 6px}
+.travel .more,.sky .more{color:#fff}
+
+/* Flight, on both pages */
+.sky{background:var(--dusk);color:#fff;display:grid;grid-template-columns:1fr 1fr}
+.sky>img{min-height:min(48vw,640px);object-position:50% 50%}
+.sky>div{align-self:end;padding:clamp(48px,5vw,80px) var(--gut)}
+.sky p{margin:16px 0 8px;color:#e3eaef}
+.sky.top{min-height:min(88svh,820px)}
+.sky.top>div{padding-top:150px}
+.sky.top h1{font-size:clamp(44px,5.6vw,84px)}
+.sky.top p{font-size:clamp(18px,1.4vw,21px);line-height:1.5}
+.sky.top .btn{margin-top:18px}
+.record{padding:clamp(56px,7vw,110px) var(--gut)}
+.record p{font:500 clamp(25px,3vw,42px)/1.25 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.015em;max-width:27em}
+.work{padding:0 var(--gut) clamp(72px,8vw,120px)}
+.group{display:grid;grid-template-columns:1fr 2fr;gap:20px var(--gut);margin-bottom:clamp(52px,6vw,88px)}
+.group dl{display:grid;grid-template-columns:1fr 1fr;gap:30px var(--gut)}
+dt{font-weight:650;font-size:18px;margin-bottom:4px}
+dd{margin:0;color:var(--soft);max-width:44ch}
+.fine{font-size:15px;color:var(--soft);max-width:none}
+
+/* About and contact */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--gut);align-items:center;padding:clamp(72px,8vw,128px) var(--gut)}
+.about>img{aspect-ratio:1;object-position:50% 40%}
+.about h2{margin-bottom:22px}
+.about p+p{margin-top:16px}
+.about ul{list-style:none;padding:0}
+.about li{padding:5px 0}
+.contact{padding:clamp(64px,7vw,110px) var(--gut);background:#e6edf2}
+.contact p{margin:14px 0 24px}
+.contact .acts{gap:12px 24px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;padding:28px var(--gut);font-size:16px}
+footer div{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{padding:8px 0;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:900px){
+ .bar{padding:16px var(--gut)}
+ .logo img{width:60px}
+ .menu{display:block;min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink);font:600 16px "Public Sans",sans-serif;cursor:pointer}
+ .js .links{display:none}
+ .links{flex-basis:100%;flex-direction:column;gap:0;margin-top:12px;padding:8px 20px;background:#fff;color:var(--ink)}
+ .js .shown .links{display:flex}
+ .links a{padding:11px 0}
+ .open{height:88svh;max-height:820px}
+ .open img{object-position:50% 20%}
+ .open:after{background:linear-gradient(#0f141a80,#0f141a00 22%),linear-gradient(0deg,#0f141af0,#0f141ab8 34%,#0f141a00 66%)}
+ .row,.photos,.client,.sky,.about,.group,.group dl{grid-template-columns:minmax(0,1fr)}
+ .row{padding-bottom:72px}
+ .wide{height:auto;aspect-ratio:4/5}
+ .photos{padding:0;gap:28px}
+ .col{gap:26px;padding:0 var(--gut)}
+ .client{padding:76px 0;gap:26px}
+ .client>div{order:2;padding:0 var(--gut)}
+ .client{padding-left:0}
+ .client>img{aspect-ratio:5/4;object-position:42% 50%}
+ .travel{height:auto}
+ .travel img{aspect-ratio:4/5;height:auto}
+ .travel div{position:static;max-width:none;padding:26px var(--gut) 40px}
+ .sky>img{min-height:0;aspect-ratio:1;order:-1}
+ .sky>div,.sky.top>div{padding:30px var(--gut) 48px}
+ .sky.top{min-height:0}
+ .group dl{gap:24px}
+ .about{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Weddings, travel and client openings */
+.open.page{height:min(82svh,820px)}
+.open.page h1{font-size:clamp(44px,6vw,92px)}
+.films{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(12px,1.6vw,24px);align-items:start;padding:clamp(44px,5vw,80px) var(--gut) clamp(64px,8vw,120px);min-height:50vh}
+.films figure{margin:0}
+.wide-film{grid-column:span 6}
+.wide-film.lead{grid-column:1/-1}
+.tall{grid-column:span 3}
+.frame{position:relative;background:#1c262f;aspect-ratio:16/9}
+.tall .frame{aspect-ratio:9/16}
+.frame button,.frame iframe,.frame>a{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:block}
+.frame span{position:absolute;left:0;bottom:0;padding:11px 20px;background:#fff;color:var(--ink);font:600 16px "Public Sans",sans-serif}
+.frame button:hover span,.frame a:hover span{background:var(--ink);color:#fff}
+figcaption{margin-top:10px;font-weight:600}
+.stills{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.stills img{aspect-ratio:16/9}
+.stills img:first-child{grid-row:span 3;aspect-ratio:auto}
+.stills>div{display:contents}
+.plans{padding:clamp(72px,8vw,128px) var(--gut)}
+.plans>h2{margin-bottom:clamp(28px,3vw,48px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);max-width:1100px}
+.price{font:600 clamp(34px,3.6vw,52px)/1.1 "Familjen Grotesk",sans-serif;letter-spacing:-.02em;margin:6px 0 16px}
+.two ul{padding-left:1.1em}
+.two li{padding:3px 0}
+.notes{margin-top:clamp(36px,4vw,56px);display:grid;gap:12px}
+.notes p{max-width:66ch;color:var(--soft)}
+.notes b{color:var(--ink);font-weight:650}
+.plans .acts{margin-top:30px}
+
+/* Photography */
+.light{position:static;color:var(--ink)}
+.light .logo img{filter:brightness(0)}
+.light .menu{background:var(--ink);color:#fff}
+.photohead{display:grid;grid-template-columns:1.3fr 1fr;gap:20px var(--gut);align-items:end;padding:clamp(36px,5vw,76px) var(--gut) clamp(30px,3.4vw,52px)}
+.photohead p{font-size:clamp(18px,1.4vw,21px);max-width:36ch;margin-bottom:12px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gal button{padding:0;border:0;background:#dde4e9;cursor:zoom-in;aspect-ratio:2/3}
+.gal .big{grid-area:span 2/span 2;aspect-ratio:auto}
+.gal button:focus-visible{outline-offset:-5px}
+.galh{padding:clamp(64px,7vw,110px) var(--gut) 24px}
+.rates{list-style:none;padding:0;display:grid;gap:26px}
+.rates li{display:grid;grid-template-columns:1fr 1.7fr auto;gap:2px 24px;align-items:baseline}
+.rates b{font-weight:650;font-size:19px}
+.rates span{color:var(--soft)}
+.rates strong{font:600 28px/1 "Familjen Grotesk",sans-serif}
+dialog{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none}
+dialog::backdrop{background:#0d141bf2}
+dialog img{width:auto;height:auto;max-width:94vw;max-height:84dvh;margin:auto}
+dialog div{display:flex;justify-content:center;gap:8px;padding-top:12px}
+dialog button{min-height:44px;padding:0 18px;border:0;background:#fff;color:var(--ink);font:600 16px "Public Sans",sans-serif;cursor:pointer}
+@media(max-width:900px){
+ .open.page{height:76svh}
+ .films{padding-top:32px;gap:28px 12px}
+ .wide-film{grid-column:1/-1}
+ .tall{grid-column:span 6}
+ .films.row-x{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut)}
+ .row-x figure{flex:0 0 min(76vw,330px);scroll-snap-align:start}
+ .stills{grid-template-columns:1fr 1fr;gap:8px}
+ .stills img:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+ .stills img:last-child{grid-column:1/-1}
+ .two,.photohead{grid-template-columns:minmax(0,1fr)}
+ .two{gap:44px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .rates li{grid-template-columns:1fr auto}
+ .rates span{grid-row:2;grid-column:1/-1}
+}
+
+[hidden]{display:none!important}
