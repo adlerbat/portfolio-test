@@ -50,7 +50,7 @@ const make = (url, title, cover) => {
   if (cover) {
     const b = document.createElement('button'), img = document.createElement('img'), s = document.createElement('span');
     b.type = 'button'; b.setAttribute('aria-label', 'Play ' + (title || 'video'));
-    img.alt = ''; img.src = cover; img.onerror = play;
+    img.alt = ''; img.className = 'soft'; img.onload = () => img.classList.remove('soft'); img.onerror = play; img.src = cover;
     // reel-*.jpg covers already have a play symbol in the picture
     b.append(img, s); s.hidden = /^reel-/.test(cover); b.onclick = () => play().focus();
     frame.append(b);
@@ -81,6 +81,16 @@ const fill = list => {
   box.replaceChildren(...figs);
   return figs.length;
 };
+// Grey placeholders in the right shapes until the sheet answers
+const ghosts = KNOWN.filter(r => r[0] === page).map(r => {
+  const v = read(r[1]), g = document.createElement('figure'), f = document.createElement('div');
+  g.className = (v.tall ? 'tall' : 'wide-film') + ' wait'; f.className = 'frame'; g.append(f); g.setAttribute('aria-hidden', 'true');
+  return g;
+});
+const flat = ghosts.filter(g => g.classList.contains('wide-film'));
+if (flat.length % 2 && !(flat.length === 1 && ghosts.length > 1)) flat[0].classList.add('lead');
+box.replaceChildren(...ghosts);
+
 const backup = () => fill(KNOWN.filter(r => r[0] === page).map(r => r.slice(1)));
 
 fetch(SHEET).then(r => { if (!r.ok) throw r.status; return r.text(); }).then(t => {

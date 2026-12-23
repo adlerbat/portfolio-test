@@ -203,3 +203,58 @@ dialog button{min-height:44px;padding:0 18px;border:0;background:#fff;color:var(
 }
 
 [hidden]{display:none!important}
+
+/* Motion */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.n{display:inline-block}
+
+/* Photo stack on the homepage: fans out on hover, or when scrolled into view on phones */
+.stack{display:grid;justify-items:center;align-items:center;padding:28px 0 20px}
+.stack img{grid-area:1/1;width:43%;height:auto;aspect-ratio:2/3;border:7px solid #fff;box-shadow:0 1px 2px #17222c33,0 8px 22px #17222c2e;transition:transform .5s var(--ease-out)}
+.stack img:nth-child(1){transform:translateX(-22%) rotate(-7deg)}
+.stack img:nth-child(2){transform:translateX(20%) rotate(6deg)}
+.stack img:nth-child(3){transform:rotate(-1deg)}
+.stack.fan img:nth-child(1){transform:translateX(-62%) rotate(-9deg)}
+.stack.fan img:nth-child(2){transform:translateX(62%) rotate(9deg)}
+.stack.fan img:nth-child(3){transform:translateY(-3%)}
+
+/* Copy the email address */
+.copy{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.copy .t,.copy .i{display:grid}
+.copy .i{order:-1}
+.copy .t>*,.copy .i>*{grid-area:1/1;transition:opacity .18s var(--ease-out),transform .18s var(--ease-out)}
+.copy .t>:last-child,.copy .i>:last-child{opacity:0}
+.copy .t>:last-child{transform:translateY(8px);font-weight:600}
+.copy .i>:last-child{transform:scale(.8)}
+.copy.done .t>:first-child{opacity:0;transform:translateY(-8px)}
+.copy.done .i>:first-child{opacity:0;transform:scale(.8)}
+.copy.done .t>:last-child,.copy.done .i>:last-child{opacity:1;transform:none}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.copy .ok{stroke:var(--rust);stroke-width:2.6;stroke-dasharray:24;stroke-dashoffset:24}
+.copy.done .ok{stroke-dashoffset:0;transition:stroke-dashoffset .28s .08s var(--ease-out)}
+
+/* Placeholders while videos and photos load */
+.wait .frame{background:#dde4e9;animation:wait 1.4s ease-in-out infinite alternate}
+@keyframes wait{to{opacity:.5}}
+.gal img,.frame img{transition:opacity .35s var(--ease-out)}
+img.soft{opacity:0}
+.frame{background:#dde4e9}
+
+/* Link arrow on hover */
+.more:after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.5em;border:solid currentColor;border-width:2px 2px 0 0;opacity:0;transform:translateX(-7px) rotate(45deg);transition:opacity .18s ease,transform .18s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.more:hover:after{opacity:1;transform:rotate(45deg)}}
+
+/* Phone menu grows out of its button */
+@media(max-width:900px){
+ .light{position:relative;z-index:3}
+ .js .menu{position:relative;z-index:2;width:86px;padding:0}
+ .js .links,.js .shown .links{display:flex;position:absolute;z-index:1;top:16px;right:var(--gut);width:min(290px,72vw);margin:0;padding:52px 22px 14px;clip-path:inset(0 0 calc(100% - 44px) calc(100% - 86px));visibility:hidden;transition:clip-path .26s var(--ease-in-out),visibility 0s .26s}
+ .js .shown .links{clip-path:inset(0);visibility:visible;transition:clip-path .26s var(--ease-in-out),visibility 0s}
+ .js .links a{opacity:0;font-size:18px;transition:opacity .12s ease}
+ .js .shown .links a{opacity:1;transition:opacity .2s .12s ease}
+ .light .links{background:var(--ink);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ .stack img,.js .links,.js .shown .links,.copy .t>*,.copy .i>*,.copy.done .ok,.more:after{transition-duration:.01ms;transition-delay:0s}
+ .wait .frame{animation:none}
+}
