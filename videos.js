@@ -51,7 +51,6 @@ const make = (url, title, cover) => {
     const b = document.createElement('button'), img = document.createElement('img'), s = document.createElement('span');
     b.type = 'button'; b.setAttribute('aria-label', 'Play ' + (title || 'video'));
     img.alt = ''; img.src = cover; img.onerror = play;
-    s.textContent = 'Play';
     // reel-*.jpg covers already have a play symbol in the picture
     b.append(img, s); s.hidden = /^reel-/.test(cover); b.onclick = () => play().focus();
     frame.append(b);

@@ -144,9 +144,11 @@ footer a:hover{text-decoration:underline}
 .frame{position:relative;background:#1c262f;aspect-ratio:16/9}
 .tall .frame{aspect-ratio:9/16}
 .frame button,.frame iframe,.frame>a{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;display:block}
-.frame span{position:absolute;left:0;bottom:0;padding:11px 20px;background:#fff;color:var(--ink);font:600 16px "Public Sans",sans-serif}
-.frame button:hover span,.frame a:hover span{background:var(--ink);color:#fff}
-figcaption{margin-top:10px;font-weight:600}
+.frame button:after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,#0f141a99,#0f141a00 34%)}
+.frame button:has([hidden]):after{display:none}
+.frame span{position:absolute;z-index:1;left:clamp(16px,1.8vw,28px);bottom:clamp(14px,1.6vw,26px);width:clamp(26px,2.2vw,36px);aspect-ratio:7/8;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transition:scale .15s}
+.frame button:hover span{scale:1.15}
+figcaption{margin-top:12px;font:600 clamp(21px,1.7vw,26px)/1.15 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.015em}
 .stills{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
 .stills img{aspect-ratio:16/9}
 .stills img:first-child{grid-row:span 3;aspect-ratio:auto}
