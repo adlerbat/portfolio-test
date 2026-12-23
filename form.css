@@ -1,0 +1,46 @@
+/* Wedding date request */
+.book{padding:clamp(64px,7vw,110px) var(--gut);background:#e6edf2;scroll-margin-top:0}
+.book .in{display:grid;grid-template-columns:1fr 1.7fr;gap:32px var(--gut);max-width:1240px}
+.book h2+p{margin-top:16px;max-width:34ch}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+.book .full{grid-column:1/-1}
+.book label,.book legend{font-weight:600}
+.book fieldset{border:0;padding:0}
+.book legend{padding:0;margin-bottom:8px}
+.box{position:relative;margin-top:7px;overflow:hidden}
+.box input,.book textarea{display:block;width:100%;min-height:52px;padding:12px 48px 12px 14px;border:1.5px solid #8797a3;border-radius:0;background:#fff;color:var(--ink);font:17px/1.5 "Public Sans",sans-serif;-webkit-appearance:none;appearance:none}
+.box input[type=date]{padding-right:14px}
+.book textarea{margin-top:7px;min-height:104px;padding-right:14px;resize:vertical}
+.box input:focus,.book textarea:focus{outline:3px solid #e58a4e;outline-offset:-1px;border-color:var(--ink)}
+.box input:disabled{background:#d8e1e7;color:#5b6872}
+.bad .box input{border-color:#b3261e}
+.err{color:#a01f18;font-size:15px;font-weight:600;margin-top:6px}
+.wipe{position:absolute;right:2px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;opacity:0;visibility:hidden;transform:scale(.85);transition:opacity .16s ease,transform .16s var(--ease-out),visibility 0s .16s}
+.has .wipe{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.wipe:before,.wipe:after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;background:currentColor;transform:rotate(45deg)}
+.wipe:after{transform:rotate(-45deg)}
+.ghost{position:absolute;left:15.5px;top:13.5px;font:17px/1.5 "Public Sans",sans-serif;white-space:pre;pointer-events:none}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:400!important;cursor:pointer}
+.tick input{position:absolute;opacity:0;width:24px;height:24px}
+.tick i{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #6d7d89;background:#fff;transition:background .15s ease,border-color .15s ease}
+.tick.dot i{border-radius:50%}
+.tick svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.4;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .2s var(--ease-out)}
+.tick :checked+i{background:var(--ink);border-color:var(--ink)}
+.tick :checked+i svg{stroke-dashoffset:0}
+.tick :focus-visible+i{outline:3px solid #e58a4e;outline-offset:2px}
+.tick.dot i:after{content:"";width:9px;height:9px;border-radius:50%;background:#fff;opacity:0;transform:scale(.5);transition:opacity .15s ease,transform .18s var(--ease-out)}
+.tick.dot :checked+i:after{opacity:1;transform:none}
+.tick b{margin-left:auto;font-weight:600}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.book button.btn{border:0;font:600 17px "Public Sans",sans-serif;cursor:pointer;min-height:52px}
+.sent{align-self:center;padding:20px 0}
+.sent svg{display:block;width:72px;height:72px;fill:none;stroke:var(--rust);stroke-width:2.2}
+.sent h3{font-size:clamp(30px,3vw,44px);margin:18px 0 10px}
+.sent h3:focus{outline:0}
+.sent .note{margin-top:16px;font-size:15px;color:var(--soft)}
+.sent button{margin-top:18px;padding:10px 0;min-height:44px;border:0;background:none;color:var(--rust);font:600 17px "Public Sans",sans-serif;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+.bits{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:900px){.book .in,.book form,.adds{grid-template-columns:minmax(0,1fr)}.book form{gap:22px}}
+@media(prefers-reduced-motion:reduce){.wipe,.tick i,.tick svg,.tick i:after{transition-duration:.01ms}}
+.book .in .acts{margin-top:14px}
+.book button[aria-disabled]{opacity:.7}

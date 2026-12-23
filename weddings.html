@@ -6,6 +6,7 @@
 <title>Wedding Films | Adler Batiansila</title>
 <link rel="stylesheet" href="site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="form.css?v=1">
 </head>
 <body data-page="weddings">
 <header class="open page">
@@ -15,7 +16,7 @@
  <div class="links" id="links"><a href="weddings.html" aria-current=page>Weddings</a><a href="photography.html">Photography</a><a href="reels.html">Travel</a><a href="client-work.html">Client work</a><a href="flight.html">Flight instruction</a><a href="index.html#contact">Contact</a></div>
 </nav>
  <picture><img src="wedding-3.jpg" alt="Bride and groom kissing under oak trees" style="object-position:36% 40%"></picture>
- <div class="say"><h1>Wedding films</h1><p>Highlight films, full ceremonies and speeches, shot with a second videographer.</p><div class="acts"><a class="btn" href="mailto:adler.batiansila@gmail.com?subject=Wedding%20inquiry&amp;body=Names%3A%0AWedding%20date%3A%0AVenue%3A%0ACollection%20I%27m%20interested%20in%3A%0A">Check your date</a><a href="#collections">Collections and pricing</a></div></div>
+ <div class="say"><h1>Wedding films</h1><p>Highlight films, full ceremonies and speeches, shot with a second videographer.</p><div class="acts"><a class="btn" href="#book">Check your date</a><a href="#collections">Collections and pricing</a></div></div>
 </header>
 <main>
 <section class="films" aria-label="Wedding films"></section>
@@ -27,8 +28,25 @@
 </div>
 <div class="notes"><p><b>Both include</b> a lead videographer and second shooter, professional audio for vows and speeches, and delivery by private download link.</p>
 <p><b>Optional add-ons:</b> vertical social media highlight (60-90 sec), extended film (10-12 min), raw footage archive, rehearsal dinner coverage.</p></div>
-<div class="acts"><a class="btn dark" href="mailto:adler.batiansila@gmail.com?subject=Wedding%20inquiry&amp;body=Names%3A%0AWedding%20date%3A%0AVenue%3A%0ACollection%20I%27m%20interested%20in%3A%0A">Check your date</a><span>adler.batiansila@gmail.com</span></div>
+<div class="acts"><a class="btn dark" href="#book">Check your date</a><span>adler.batiansila@gmail.com</span></div>
 </section>
+<section class="book" id="book"><div class="in">
+<div><h2>Check your date</h2><p>Share a few details and get a reply by email.</p><div class="acts"><span>adler.batiansila@gmail.com</span></div></div>
+<form novalidate>
+<div class="field"><label for="w-names">Your names</label><div class="box clear" data-name="names"><input id="w-names" type="text" autocomplete="name" aria-describedby="w-names-e"></div><p class="err" id="w-names-e" hidden></p></div>
+<div class="field"><label for="w-mail">Email</label><div class="box clear" data-name="email"><input id="w-mail" type="email" autocomplete="email" inputmode="email" aria-describedby="w-mail-e"></div><p class="err" id="w-mail-e" hidden></p></div>
+<div class="field"><label for="w-date">Wedding date</label><div class="box"><input id="w-date" type="date" aria-describedby="w-date-e"></div><p class="err" id="w-date-e" hidden></p><label class="tick"><input type="checkbox" id="w-later"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Date not set yet</label></div>
+<div class="field"><label for="w-venue">Venue or city (optional)</label><div class="box clear" data-name="venue"><input id="w-venue" type="text"  aria-describedby="w-venue-e"></div><p class="err" id="w-venue-e" hidden></p></div>
+<fieldset class="full"><legend>Collection</legend>
+<label class="tick dot"><input type="radio" name="c" id="w-c1"><i></i>Essential Story<b>$1,500</b></label>
+<label class="tick dot"><input type="radio" name="c" id="w-c2"><i></i>Signature Story<b>$1,750</b></label>
+<label class="tick dot"><input type="radio" name="c" id="w-c3" checked><i></i>Not sure yet</label></fieldset>
+<fieldset class="full"><legend>Add-ons (optional)</legend><div class="adds"><label class="tick"><input type="checkbox" id="w-a0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Vertical social media highlight (60-90 sec)</label><label class="tick"><input type="checkbox" id="w-a1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Extended film (10-12 min)</label><label class="tick"><input type="checkbox" id="w-a2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Raw footage archive</label><label class="tick"><input type="checkbox" id="w-a3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Rehearsal dinner coverage</label></div></fieldset>
+<div class="full"><label for="w-more">Anything else? (optional)</label><textarea id="w-more" rows="3"></textarea></div>
+<div class="full"><input type="checkbox" name="botcheck" id="w-bot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn dark" type="submit">Send request</button><p class="err" id="w-fail" role="alert" hidden></p></div>
+</form>
+<div class="sent" id="w-done" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" transform="rotate(-90 24 24)"/><path d="M14.500 24.500l7 7 12.500-14"/></svg><h3 tabindex="-1">Request sent</h3><p id="w-what"></p></div>
+</div></section>
 </main>
 <footer><span>&copy; 2026 Adler Batiansila</span><div><a href="https://www.youtube.com/@adlerbat">YouTube</a><a href="https://www.instagram.com/adlerbat/">Instagram</a><a href="https://www.tiktok.com/@adlerbat">TikTok</a><a href="https://www.linkedin.com/in/adlerbat">LinkedIn</a></div></footer>
 <script src="videos.js?v=3"></script>
@@ -42,5 +60,6 @@
 }
 </script>
 <script src="fx.js?v=3"></script>
+<script src="form.js?v=1"></script>
 </body>
 </html>
