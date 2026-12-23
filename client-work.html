@@ -6,6 +6,7 @@
 <title>Client Work | Adler Batiansila</title>
 <link rel="stylesheet" href="site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="form.css?v=2">
 </head>
 <body data-page="client">
 <header class="open page">
@@ -15,12 +16,24 @@
  <div class="links" id="links"><a href="weddings.html">Weddings</a><a href="photography.html">Photography</a><a href="reels.html">Travel</a><a href="client-work.html" aria-current=page>Client work</a><a href="flight.html">Flight instruction</a><a href="#contact">Contact</a></div>
 </nav>
  <picture><img src="client-2.jpg" alt="Two friends sitting outside at dusk, one drinking a Coca-Cola" style="object-position:50% 40%"></picture>
- <div class="say"><h1>Client work</h1><p>Stuff I've made for brands and businesses.</p><div class="acts"><a class="btn" href="mailto:adler.batiansila@gmail.com?subject=Client%20work%20inquiry">Email me about a project</a></div></div>
+ <div class="say"><h1>Client work</h1><p>Stuff I've made for brands and businesses.</p><div class="acts"><a class="btn" href="#contact">Start a project</a></div></div>
 </header>
 <main>
 <section class="films" aria-label="Client videos"></section>
-<section class="contact" id="contact"><h2>Have a project?</h2><p>Tell me what it is, where it is and when you need it.</p>
- <div class="acts"><a class="btn dark" href="mailto:adler.batiansila@gmail.com?subject=Client%20work%20inquiry">Email me</a><span>adler.batiansila@gmail.com</span></div></section>
+<section class="book" id="contact"><div class="in">
+<div><h2>Have a project?</h2><p>Tell me what it is, where it is and when you need it.</p><div class="acts"><span>adler.batiansila@gmail.com</span></div></div>
+<form novalidate data-kind="Client work request" data-yes="Adler will reply by email about your project." data-nodate="Adler will reply by email about your project." data-colors="#2f4456,#7f9bb3,#e9c58f,#d9824a,#a8431d,#ffffff">
+<div class="field"><label for="f-name">Your name</label><div class="box clear" data-name="name"><input id="f-name" type="text" data-out="Name" data-need="Add your name." autocomplete="name" aria-describedby="f-name-e"></div><p class="err" id="f-name-e" hidden></p></div>
+<div class="field"><label for="f-mail">Email</label><div class="box clear" data-name="email"><input id="f-mail" type="email" data-out="Email" data-need="Add an email address, like name@example.com." autocomplete="email" inputmode="email" aria-describedby="f-mail-e"></div><p class="err" id="f-mail-e" hidden></p></div>
+<div class="field"><label for="f-biz">Business or brand (optional)</label><div class="box clear" data-name="business"><input id="f-biz" type="text" data-out="Business" autocomplete="organization" aria-describedby="f-biz-e"></div><p class="err" id="f-biz-e" hidden></p></div>
+<div class="field"><label for="f-place">Location (optional)</label><div class="box clear" data-name="location"><input id="f-place" type="text" data-out="Location"  aria-describedby="f-place-e"></div><p class="err" id="f-place-e" hidden></p></div>
+<div class="full field"><label for="f-more">What do you need made?</label><div class="area"><textarea id="f-more" rows="3" data-out="Project" data-need="Add a sentence about the project." aria-describedby="f-more-e"></textarea></div><p class="err" id="f-more-e" hidden></p></div>
+<div class="field"><label for="f-date">Needed by (optional)</label><div class="box"><input id="f-date" type="date" data-out="Needed by" aria-describedby="f-date-e"></div><p class="err" id="f-date-e" hidden></p><label class="tick"><input type="checkbox" id="f-later"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>No deadline</label></div>
+<div class="field"><label for="f-money">Budget (optional)</label><div class="box clear" data-name="budget"><input id="f-money" type="text" data-out="Budget"  aria-describedby="f-money-e"></div><p class="err" id="f-money-e" hidden></p></div>
+<div class="full"><input type="checkbox" class="bot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn dark" type="submit">Send request</button><p class="err" id="f-fail" role="alert" hidden></p></div>
+</form>
+<div class="sent" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" transform="rotate(-90 24 24)"/><path d="M14.500 24.500l7 7 12.500-14"/></svg><h3 tabindex="-1">Request sent</h3><p></p></div>
+</div></section>
 </main>
 <footer><span>&copy; 2026 Adler Batiansila</span><div><a href="https://www.youtube.com/@adlerbat">YouTube</a><a href="https://www.instagram.com/adlerbat/">Instagram</a><a href="https://www.tiktok.com/@adlerbat">TikTok</a><a href="https://www.linkedin.com/in/adlerbat">LinkedIn</a></div></footer>
 <script src="videos.js?v=3"></script>
@@ -34,5 +47,6 @@
 }
 </script>
 <script src="fx.js?v=3"></script>
+<script src="form.js?v=2"></script>
 </body>
 </html>

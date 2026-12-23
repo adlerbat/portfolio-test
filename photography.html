@@ -6,6 +6,7 @@
 <title>Photography | Adler Batiansila</title>
 <link rel="stylesheet" href="site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="form.css?v=2">
 </head>
 <body>
 <nav class="bar light" aria-label="Main">
@@ -23,8 +24,22 @@
 <div class="group"><h2>Senior packages</h2><ul class="rates"><li><b>Mini</b><span>Up to 1 hour, 1 location, 30 edited photos</span><strong>$200</strong></li><li><b>Signature</b><span>Up to 2 hours, up to 2 locations, 50 edited photos</span><strong>$325</strong></li><li><b>With a Friend</b><span>Up to 4 hours, up to 3 locations, 70 edited photos. Two seniors, solo and together shots.</span><strong>$400</strong></li></ul></div>
 <div class="notes" style="margin-top:0"><p><b>Optional add-ons:</b> 30-60 sec video reel of your session (+$125), extra hour (+$100), rush delivery (+$75).</p>
 <p><b>Booking and delivery:</b> photos are delivered in an online gallery in 2-3 weeks, with rush delivery available. $100 nonrefundable retainer to book. Travel included within 30 miles.</p></div>
-<div class="acts"><a class="btn dark" href="mailto:adler.batiansila@gmail.com?subject=Photo%20session%20inquiry&amp;body=Name%3A%0ACouples%20or%20senior%20session%3A%0APackage%3A%0ADate%20in%20mind%3A%0ALocation%20in%20mind%3A%0A">Book a session</a><span>adler.batiansila@gmail.com</span></div>
+<div class="acts"><a class="btn dark" href="#book">Book a session</a><span>adler.batiansila@gmail.com</span></div>
 </section>
+<section class="book" id="book"><div class="in">
+<div><h2>Book a session</h2><p>Share a few details and get a reply by email.</p><div class="acts"><span>adler.batiansila@gmail.com</span></div></div>
+<form novalidate data-kind="Photo session request" data-yes="Adler will check {date} and reply by email." data-nodate="Adler will reply by email to talk through dates." data-colors="#b23a7f,#e7a8bd,#f3e6c4,#7fa7cf,#7d9a4e,#a8431d">
+<div class="field"><label for="f-name">Your name</label><div class="box clear" data-name="name"><input id="f-name" type="text" data-out="Name" data-need="Add your name." autocomplete="name" aria-describedby="f-name-e"></div><p class="err" id="f-name-e" hidden></p></div>
+<div class="field"><label for="f-mail">Email</label><div class="box clear" data-name="email"><input id="f-mail" type="email" data-out="Email" data-need="Add an email address, like name@example.com." autocomplete="email" inputmode="email" aria-describedby="f-mail-e"></div><p class="err" id="f-mail-e" hidden></p></div>
+<div class="field"><label for="f-date">Date in mind</label><div class="box"><input id="f-date" type="date" data-out="Date in mind" data-need='Pick a date, or tick "Dates are flexible."' aria-describedby="f-date-e"></div><p class="err" id="f-date-e" hidden></p><label class="tick"><input type="checkbox" id="f-later"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Dates are flexible</label></div>
+<div class="field"><label for="f-place">Location in mind (optional)</label><div class="box clear" data-name="location"><input id="f-place" type="text" data-out="Location"  aria-describedby="f-place-e"></div><p class="err" id="f-place-e" hidden></p></div>
+<fieldset class="full" data-group="Package"><legend>Package</legend><div class="adds"><div><p class="sub">Couples</p><label class="tick dot"><input type="radio" name="pick" value="Couples Mini ($250)"><i></i>Mini<b>$250</b></label><label class="tick dot"><input type="radio" name="pick" value="Couples Signature ($375)"><i></i>Signature<b>$375</b></label><label class="tick dot"><input type="radio" name="pick" value="Couples Full Story ($400)"><i></i>Full Story<b>$400</b></label></div><div><p class="sub">Seniors</p><label class="tick dot"><input type="radio" name="pick" value="Senior Mini ($200)"><i></i>Mini<b>$200</b></label><label class="tick dot"><input type="radio" name="pick" value="Senior Signature ($325)"><i></i>Signature<b>$325</b></label><label class="tick dot"><input type="radio" name="pick" value="Senior With a Friend ($400)"><i></i>With a Friend<b>$400</b></label></div></div><label class="tick dot"><input type="radio" name="pick" value="Not sure yet" checked><i></i>Not sure yet</label></fieldset>
+<fieldset class="full" data-group="Add-ons"><legend>Add-ons (optional)</legend><div class="adds"><label class="tick"><input type="checkbox" value="Video reel, 30-60 sec (+$125)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Video reel, 30-60 sec (+$125)</label><label class="tick"><input type="checkbox" value="Extra hour (+$100)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Extra hour (+$100)</label><label class="tick"><input type="checkbox" value="Rush delivery (+$75)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Rush delivery (+$75)</label></div></fieldset>
+<div class="full field"><label for="f-more">Anything else? (optional)</label><div class="area"><textarea id="f-more" rows="3" data-out="Note" aria-describedby="f-more-e"></textarea></div><p class="err" id="f-more-e" hidden></p></div>
+<div class="full"><input type="checkbox" class="bot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn dark" type="submit">Send request</button><p class="err" id="f-fail" role="alert" hidden></p></div>
+</form>
+<div class="sent" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" transform="rotate(-90 24 24)"/><path d="M14.500 24.500l7 7 12.500-14"/></svg><h3 tabindex="-1">Request sent</h3><p></p></div>
+</div></section>
 </main>
 <dialog aria-label="Photo"><img alt=""><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></div></dialog>
 <footer><span>&copy; 2026 Adler Batiansila</span><div><a href="https://www.youtube.com/@adlerbat">YouTube</a><a href="https://www.instagram.com/adlerbat/">Instagram</a><a href="https://www.tiktok.com/@adlerbat">TikTok</a><a href="https://www.linkedin.com/in/adlerbat">LinkedIn</a></div></footer>
@@ -49,5 +64,6 @@
 }
 </script>
 <script src="fx.js?v=3"></script>
+<script src="form.js?v=2"></script>
 </body>
 </html>

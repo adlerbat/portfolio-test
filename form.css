@@ -1,4 +1,4 @@
-/* Wedding date request */
+/* Request forms */
 .book{padding:clamp(64px,7vw,110px) var(--gut);background:#e6edf2;scroll-margin-top:0}
 .book .in{display:grid;grid-template-columns:1fr 1.7fr;gap:32px var(--gut);max-width:1240px}
 .book h2+p{margin-top:16px;max-width:34ch}
@@ -44,3 +44,5 @@
 @media(prefers-reduced-motion:reduce){.wipe,.tick i,.tick svg,.tick i:after{transition-duration:.01ms}}
 .book .in .acts{margin-top:14px}
 .book button[aria-disabled]{opacity:.7}
+.bad textarea{border-color:#b3261e}
+.sub{font-weight:600;color:var(--soft);margin-top:4px}

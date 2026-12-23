@@ -6,6 +6,7 @@
 <title>Flight Instruction | Adler Batiansila</title>
 <link rel="stylesheet" href="site.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="form.css?v=2">
 </head>
 <body>
 <nav class="bar" aria-label="Main">
@@ -14,7 +15,7 @@
  <div class="links" id="links"><a href="weddings.html">Weddings</a><a href="photography.html">Photography</a><a href="reels.html">Travel</a><a href="client-work.html">Client work</a><a href="flight.html" aria-current=page>Flight instruction</a><a href="#contact">Contact</a></div>
 </nav>
 <header class="sky top">
- <div><h1>Flight instruction</h1><p>Training in Southern California for student pilots, rated pilots and aircraft owners.</p><a class="btn" href="mailto:adler.batiansila@gmail.com?subject=Flight%20instruction%20inquiry&amp;body=Name%3A%0AWhat%20you%27re%20looking%20for%3A%0ACertificates%20and%20approx.%20hours%3A%0AAircraft%20and%20home%20airport%3A%0AAvailability%3A%0A">Ask about training</a></div>
+ <div><h1>Flight instruction</h1><p>Training in Southern California for student pilots, rated pilots and aircraft owners.</p><a class="btn" href="#contact">Ask about training</a></div>
  <img src="formation.jpg" alt="Piper in a bank, photographed during a formation flight">
 </header>
 <main>
@@ -29,8 +30,20 @@
  <img src="cfi-2.jpg" alt="Adler holding his certificate in front of a Piper Archer" loading="lazy">
  <div><h2>About your instructor</h2><ul><li>Gold Seal Certified Flight Instructor</li><li>Certified Flight Instructor, Instrument (CFII)</li><li>Commercial Pilot, Airplane Single and Multi&#8209;Engine Land</li><li>Instrument Rated</li><li>Part 107 Remote Pilot</li><li>B.S. Aviation Science, California Baptist University, Magna Cum Laude</li></ul></div>
 </section>
-<section class="contact" id="contact"><h2>Let's go fly</h2><p>Tell me what you're working on, what you fly and where you're based.</p>
- <div class="acts"><a class="btn dark" href="mailto:adler.batiansila@gmail.com?subject=Flight%20instruction%20inquiry&amp;body=Name%3A%0AWhat%20you%27re%20looking%20for%3A%0ACertificates%20and%20approx.%20hours%3A%0AAircraft%20and%20home%20airport%3A%0AAvailability%3A%0A">Email me</a><span>adler.batiansila@gmail.com</span></div></section>
+<section class="book" id="contact"><div class="in">
+<div><h2>Let's go fly</h2><p>Tell me what you're working on, what you fly and where you're based.</p><div class="acts"><span>adler.batiansila@gmail.com</span></div></div>
+<form novalidate data-kind="Flight training request" data-yes="" data-nodate="Adler will reply by email to plan the next step." data-colors="#2f4456,#7f9bb3,#e9c58f,#d9824a,#a8431d,#ffffff">
+<div class="field"><label for="f-name">Your name</label><div class="box clear" data-name="name"><input id="f-name" type="text" data-out="Name" data-need="Add your name." autocomplete="name" aria-describedby="f-name-e"></div><p class="err" id="f-name-e" hidden></p></div>
+<div class="field"><label for="f-mail">Email</label><div class="box clear" data-name="email"><input id="f-mail" type="email" data-out="Email" data-need="Add an email address, like name@example.com." autocomplete="email" inputmode="email" aria-describedby="f-mail-e"></div><p class="err" id="f-mail-e" hidden></p></div>
+<fieldset class="full" data-group="Services"><legend>What do you need? (optional)</legend><div class="adds"><label class="tick"><input type="checkbox" value="Flight review"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Flight review</label><label class="tick"><input type="checkbox" value="Instrument proficiency check"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Instrument proficiency check</label><label class="tick"><input type="checkbox" value="Proficiency and currency"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Proficiency and currency</label><label class="tick"><input type="checkbox" value="Private or commercial training"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Private or commercial training</label><label class="tick"><input type="checkbox" value="Instrument rating"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Instrument rating</label><label class="tick"><input type="checkbox" value="Checkride prep"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Checkride prep</label><label class="tick"><input type="checkbox" value="Ground school and written prep"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Ground school and written prep</label><label class="tick"><input type="checkbox" value="Ferry or owner flying"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Ferry or owner flying</label><label class="tick"><input type="checkbox" value="Drone photo or video"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 7"/></svg></i>Drone photo or video</label></div></fieldset>
+<div class="field"><label for="f-certs">Certificates and approx. hours (optional)</label><div class="box clear" data-name="certificates and hours"><input id="f-certs" type="text" data-out="Certificates and hours"  aria-describedby="f-certs-e"></div><p class="err" id="f-certs-e" hidden></p></div>
+<div class="field"><label for="f-plane">Aircraft and home airport (optional)</label><div class="box clear" data-name="aircraft and airport"><input id="f-plane" type="text" data-out="Aircraft and airport"  aria-describedby="f-plane-e"></div><p class="err" id="f-plane-e" hidden></p></div>
+<div class="field full"><label for="f-when">Availability (optional)</label><div class="box clear" data-name="availability"><input id="f-when" type="text" data-out="Availability"  aria-describedby="f-when-e"></div><p class="err" id="f-when-e" hidden></p></div>
+<div class="full field"><label for="f-more">Anything else? (optional)</label><div class="area"><textarea id="f-more" rows="3" data-out="Note" aria-describedby="f-more-e"></textarea></div><p class="err" id="f-more-e" hidden></p></div>
+<div class="full"><input type="checkbox" class="bot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button class="btn dark" type="submit">Send request</button><p class="err" id="f-fail" role="alert" hidden></p></div>
+</form>
+<div class="sent" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" transform="rotate(-90 24 24)"/><path d="M14.500 24.500l7 7 12.500-14"/></svg><h3 tabindex="-1">Request sent</h3><p></p></div>
+</div></section>
 </main>
 <footer><span>&copy; 2026 Adler Batiansila</span><div><a href="https://www.youtube.com/@adlerbat">YouTube</a><a href="https://www.instagram.com/adlerbat/">Instagram</a><a href="https://www.tiktok.com/@adlerbat">TikTok</a><a href="https://www.linkedin.com/in/adlerbat">LinkedIn</a></div></footer>
 <script>
@@ -43,5 +56,6 @@
 }
 </script>
 <script src="fx.js?v=3"></script>
+<script src="form.js?v=2"></script>
 </body>
 </html>
